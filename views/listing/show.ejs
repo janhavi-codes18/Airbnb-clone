@@ -1,0 +1,103 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4">
+
+<h3 class="mb-3"><%= listing1.title %></h3>
+
+<div class="card col-6 offset-3 show-card">
+
+<img src="<%= listing1.image?.url || listing1.image || 'https://via.placeholder.com/400' %>" 
+class="card-img-top show-img"
+alt="listing_image">
+
+<div class="card-body">
+
+<p class="card-text">
+<%= listing1.description %><br>
+
+&#8377;<%= listing1.price.toLocaleString("en-IN") %><br>
+
+<%= listing1.location %><br>
+
+<%= listing1.country %>
+</p>
+
+</div>
+</div>
+
+<div class="btns mt-3">
+
+<a href="/listing/<%= listing1._id %>/edit"
+class="btn btn-danger me-2 edit-btn">Edit</a>
+
+<form method="POST"
+action="/listing/<%= listing1._id %>?_method=DELETE"
+style="display:inline;">
+<button type="submit" class="btn btn-dark">Delete</button>
+</form>
+
+</div>
+
+<hr>
+
+<h4>Leave Review</h4>
+
+<form action="/listing/<%= listing1._id %>/reviews"
+method="POST"
+novalidate
+class="needs-validation">
+
+<div class="mb-3">
+<label class="form-label">Rating</label>
+
+<input type="range"
+min="1"
+max="5"
+value="3"
+class="form-range"
+name="review[rating]"
+required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Comments</label>
+
+<textarea
+name="review[comment]"
+class="form-control"
+rows="4"
+required></textarea>
+</div>
+
+<button type="submit" class="btn btn-outline-dark">Submit</button>
+
+</form>
+
+<hr>
+
+<h4>All Reviews</h4>
+
+<div class="row">
+
+<% for(let review of listing1.reviews){ %>
+
+<div class="card col-5 m-2">
+
+<div class="card-body">
+<h5 class="card-title">janhavi</h5>
+<p class="card-text"><%= review.comment %></p>
+<p class="card-text">Rating: <%= review.rating %></p>
+</div>
+
+<form class="mb-3" method="POST"
+action="/listing/<%= listing1._id %>/reviews/<%= review._id %>?_method=DELETE">
+<button type="submit" class="btn btn-sm btn-dark">delete</button>
+</form>
+
+</div>
+
+<% } %>
+
+</div>
+
+</div>
